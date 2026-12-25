@@ -54,13 +54,14 @@ Why? Because
 
 At the end of the deployment, it will tell you how to access NodePort services from your browser once you have configured Kubernetes. Make a note of this.
 
-If you encountered issues starting the VMs, you can try NAT mode. Note that in NAT mode you will not be able to connect to your NodePort services using your browser without setting up port forwarding rules in VirtualBox UI.
+NAT mode assigns fixed private IP addresses to the nodes (`192.168.56.11` for the control plane and `192.168.56.21`/`.22` for the workers), so the cluster node addresses remain stable across restarts. NodePort services will not be reachable from your browser unless you set up port forwarding rules in VirtualBox.
 
+To switch an existing BRIDGE environment to NAT mode:
 1. Run
     ```
     vagrant destroy -f
     ```
-1. Edit `Vagrantfile` and change `BUILD_MODE = "BRIDGE"` to `BUILD_MODE = "NAT"` at line 10.
+1. Set `BUILD_MODE = "NAT"` in the `Vagrantfile`.
 1. Run
     ```
     vagrant up
